@@ -1,16 +1,31 @@
-from flask import Flask
+from flask import Flask, render_template, abort
 from markupsafe import escape
 app=Flask(__name__)
 
 recipes_data = [
-    {
-        "id": 1,
-        "name": "Italian Margherita Pizza",
-        "category": "Lunch",
-        "time": 45,
-        "difficulty": "Medium",
-        "servings": 4
-    },
+  {
+    "id": 1,
+    "name": "Italian Margherita Pizza",
+    "category": "Lunch",
+    "time": 45,
+    "difficulty": "Medium",
+    "servings": 4,
+    "ingredients": [
+        "500 g pizza dough",
+        "200 g tomato sauce",
+        "250 g mozzarella",
+        "Fresh basil",
+        "2 tbsp olive oil"
+    ],
+    "instructions": [
+        "Preheat the oven to 240°C.",
+        "Roll out the pizza dough.",
+        "Spread the tomato sauce over the dough.",
+        "Add mozzarella and drizzle with olive oil.",
+        "Bake for 10–15 minutes until cooked through.",
+        "Finish with fresh basil and serve."
+    ]
+},
     {
         "id": 2,
         "name": "Strawberry Pancakes",
@@ -47,8 +62,19 @@ recipes_data = [
 
 @app.route("/")
 def home():
-    print("Someone visited the homepage")
-    return "Welcome to Savory!"
+    return render_template(
+        "home.html",
+        recipes=recipes_data[:3]
+    )
+
+
+@app.route("/recipes")
+def recipes():
+    return render_template(
+        "recipes.html",
+        recipes=recipes_data
+    )
+
 
 @app.route("/recipes/<int:recipe_id>")
 def recipe_detail(recipe_id):
@@ -56,9 +82,23 @@ def recipe_detail(recipe_id):
     for recipe in recipes_data:
 
         if recipe["id"] == recipe_id:
-             return f"{recipe['name']} | {recipe['time']} min | {recipe['difficulty']}"
+            return render_template(
+                "recipe_detail.html",
+                recipe=recipe
+            )
 
-    return "Recipe not found", 404
+    abort(404)
 
-if __name__=="__main__":
+
+@app.route("/favorites")
+def favorites():
+    return render_template("favorites.html")
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+if __name__ == "__main__":
     app.run(debug=True)

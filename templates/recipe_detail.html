@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Savory | {{ recipe.name }}
+{% endblock %}
+
+{% block content %}
+
+<section class="recipe-detail">
+
+    <a href="{{ url_for('recipes') }}">
+        ← Back to recipes
+    </a>
+
+    <h1>{{ recipe.name }}</h1>
+
+    <p>{{ recipe.category }}</p>
+
+    <div class="recipe-info">
+
+        <p>
+            <strong>Preparation time:</strong>
+            {{ recipe.time }} minutes
+        </p>
+
+        <p>
+            <strong>Difficulty:</strong>
+            {{ recipe.difficulty }}
+        </p>
+
+        <p>
+            <strong>Servings:</strong>
+            {{ recipe.servings }}
+        </p>
+
+    </div>
+    <div class="ingredients">
+
+    <h2>Ingredients</h2>
+
+    <ul>
+
+        {% for ingredient in recipe.ingredients %}
+
+            <li>{{ ingredient }}</li>
+
+        {% else %}
+
+            <li>Ingredients coming soon.</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+<div class="instructions">
+
+    <h2>Instructions</h2>
+
+    <ol>
+
+        {% for step in recipe.instructions %}
+
+            <li>{{ step }}</li>
+
+        {% else %}
+
+            <li>Instructions coming soon.</li>
+
+        {% endfor %}
+
+    </ol>
+
+</div>
+
+</section>
+
+{% endblock %}

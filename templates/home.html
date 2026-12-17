@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Savory | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Good food. Good mood.</h1>
+
+    <p>
+        Discover delicious recipes, plan your meals
+        and create your personal cookbook.
+    </p>
+
+    <a href="{{ url_for('recipes') }}" class="btn-primary">
+        Explore recipes
+    </a>
+
+</section>
+
+<section class="featured">
+
+    <h2>Featured recipes</h2>
+
+    <div class="recipe-grid">
+
+        {% for recipe in recipes %}
+
+        <article class="recipe-card">
+
+            <span>{{ recipe.category }}</span>
+
+            <h3>{{ recipe.name }}</h3>
+
+            <p>
+                {{ recipe.time }} min |
+                {{ recipe.difficulty }}
+            </p>
+
+            <a href="{{ url_for('recipe_detail',
+                                recipe_id=recipe.id) }}">
+                View recipe
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
