@@ -6,16 +6,36 @@
 
 <section class="hero">
 
-    <h1>Good food. Good mood.</h1>
+    <div class="hero-content">
 
-    <p>
-        Discover delicious recipes, plan your meals
-        and create your personal cookbook.
-    </p>
+        <span class="hero-subtitle">
+            From our kitchen to yours
+        </span>
 
-    <a href="{{ url_for('recipes') }}" class="btn-primary">
-        Explore recipes
-    </a>
+        <h1>
+            Good food.<br>
+            <em>Good mood.</em>
+        </h1>
+
+        <p>
+            Discover delicious recipes, plan your meals
+            and create your personal cookbook.
+        </p>
+
+        <a href="{{ url_for('recipes') }}" class="btn-primary">
+            Explore recipes →
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="{{ url_for('static', filename='images/hero.png') }}"
+            alt="Homemade pancakes with fresh strawberries"
+        >
+
+    </div>
 
 </section>
 
