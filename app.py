@@ -1,6 +1,18 @@
 from flask import Flask, render_template, abort
 from markupsafe import escape
+from extensions import db, migrate
+import models
 app=Flask(__name__)
+
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///savory.db"
+
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+
+db.init_app(app)
+
+migrate.init_app(app, db)
 
 recipes_data = [
   {
