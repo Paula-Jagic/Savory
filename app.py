@@ -1,7 +1,7 @@
 from flask import Flask, render_template, abort
 from markupsafe import escape
 from extensions import db, migrate
-import models
+from models import Recipe
 app=Flask(__name__)
 
 
@@ -14,92 +14,62 @@ db.init_app(app)
 
 migrate.init_app(app, db)
 
-recipes_data = [
-  {
-    "id": 1,
-    "name": "Italian Margherita Pizza",
-    "category": "Lunch",
-    "time": 45,
-    "difficulty": "Medium",
-    "servings": 4,
-    "ingredients": [
-        "500 g pizza dough",
-        "200 g tomato sauce",
-        "250 g mozzarella",
-        "Fresh basil",
-        "2 tbsp olive oil"
-    ],
-    "instructions": [
-        "Preheat the oven to 240°C.",
-        "Roll out the pizza dough.",
-        "Spread the tomato sauce over the dough.",
-        "Add mozzarella and drizzle with olive oil.",
-        "Bake for 10–15 minutes until cooked through.",
-        "Finish with fresh basil and serve."
-    ]
-},
-    {
-        "id": 2,
-        "name": "Strawberry Pancakes",
-        "category": "Breakfast",
-        "time": 20,
-        "difficulty": "Easy",
-        "servings": 2
-    },
-    {
-        "id": 3,
-        "name": "Creamy Chicken Pasta",
-        "category": "Dinner",
-        "time": 30,
-        "difficulty": "Easy",
-        "servings": 3
-    },
-    {
-        "id": 4,
-        "name": "Chocolate Lava Cake",
-        "category": "Dessert",
-        "time": 35,
-        "difficulty": "Hard",
-        "servings": 4
-    },
-    {
-        "id": 5,
-        "name": "Mediterranean Chicken Salad",
-        "category": "Salad",
-        "time": 15,
-        "difficulty": "Easy",
-        "servings": 2
-    }
-]
+
 
 @app.route("/")
 def home():
+
+    featured_recipes = db.session.scalars(
+        db.select(Recipe)
+        .where(
+            Recipe.visibility == "public",
+            Recipe.status == "published"
+        )
+        .order_by(Recipe.id)
+        .limit(3)
+    ).all()
+
     return render_template(
         "home.html",
-        recipes=recipes_data[:3]
+        recipes=featured_recipes
     )
 
 
 @app.route("/recipes")
 def recipes():
+
+    all_recipes = db.session.scalars(
+        db.select(Recipe)
+        .where(
+            Recipe.visibility == "public",
+            Recipe.status == "published"
+        )
+        .order_by(Recipe.created_at.desc(), Recipe.id.desc())
+    ).all()
+
     return render_template(
         "recipes.html",
-        recipes=recipes_data
+        recipes=all_recipes
     )
-
 
 @app.route("/recipes/<int:recipe_id>")
 def recipe_detail(recipe_id):
 
-    for recipe in recipes_data:
+    recipe = db.session.scalar(
+        db.select(Recipe).where(
+            Recipe.id == recipe_id,
+            Recipe.visibility == "public",
+            Recipe.status == "published"
+        )
+    )
 
-        if recipe["id"] == recipe_id:
-            return render_template(
-                "recipe_detail.html",
-                recipe=recipe
-            )
+    if recipe is None:
+        abort(404)
 
-    abort(404)
+    return render_template(
+        "recipe_detail.html",
+        recipe=recipe
+    )
 
 
 @app.route("/favorites")
