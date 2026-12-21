@@ -507,3 +507,687 @@ footer {
     font-size: 14px;
     letter-spacing: 0.5px;
 }
+
+/* =========================================
+   SEASONAL THEME SWITCH
+   ========================================= */
+
+.theme-switch-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-icon {
+    font-size: 24px;
+    color: var(--burgundy);
+
+    transition: color 0.3s ease;
+}
+
+.theme-switch {
+    position: relative;
+
+    display: inline-block;
+
+    width: 48px;
+    height: 25px;
+
+    cursor: pointer;
+}
+
+.theme-switch input {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    margin: 0;
+}
+
+.theme-slider {
+    position: absolute;
+    inset: 0;
+
+    background-color: #D8CCBF;
+
+    border-radius: 30px;
+
+    transition: all 0.35s ease;
+}
+
+.theme-slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 19px;
+    height: 19px;
+
+    left: 3px;
+    bottom: 3px;
+
+    background-color: #FFFEFA;
+
+    border-radius: 50%;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+
+    transition: transform 0.35s ease;
+}
+
+.theme-switch input:checked + .theme-slider {
+    background-color: #A52A38;
+}
+
+.theme-switch input:checked + .theme-slider::before {
+    transform: translateX(23px);
+}
+
+.theme-switch input:focus-visible + .theme-slider {
+    outline: 2px solid #D6B16A;
+    outline-offset: 4px;
+}
+
+.theme-switch:hover .theme-slider {
+    filter: brightness(1.1);
+}
+
+
+/* Hide decorations when Christmas mode is off */
+
+.christmas-lights[hidden],
+.snow-container[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   RECIPE IMAGES
+   ========================================= */
+
+.recipe-card {
+    overflow: hidden;
+}
+
+.recipe-card-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+}
+
+.recipe-card-image a {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+.recipe-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.45s ease;
+}
+
+.recipe-card:hover .recipe-card-image img {
+    transform: scale(1.05);
+}
+
+
+/* Recipe detail page */
+
+.recipe-detail-image {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 32px auto;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+}
+
+.recipe-detail-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: cover;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .recipe-card-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .recipe-detail-image img {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* =========================================
+   REDESIGNED RECIPE CARDS
+   ========================================= */
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 0;
+    gap: 0;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--beige);
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    text-decoration: none;
+    color: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Card hover */
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 12px 28px rgba(70, 38, 28, 0.14);
+}
+
+
+/* Recipe image */
+
+.recipe-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    margin: 0;
+    padding: 0;
+
+    border-radius: 0;
+
+    overflow: hidden;
+}
+
+.recipe-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.recipe-card:hover .recipe-card-image img {
+    transform: scale(1.07);
+}
+
+
+/* Card content */
+
+.recipe-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    flex-grow: 1;
+
+    padding: 20px 24px 24px;
+
+    gap: 8px;
+}
+
+
+/* Category */
+
+.recipe-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: var(--olive);
+}
+
+
+/* Recipe title */
+
+.recipe-card-content h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+
+    margin: 0;
+
+    color: var(--burgundy);
+}
+
+
+/* Preparation time and difficulty */
+
+.recipe-meta {
+    font-size: 0.95rem;
+
+    margin: 0;
+
+    color: var(--espresso);
+    opacity: 0.8;
+}
+
+
+/* View recipe */
+
+.recipe-link {
+    display: inline-block;
+
+    margin-top: auto;
+    padding-top: 12px;
+
+    font-weight: 600;
+
+    color: var(--burgundy);
+
+    transition: transform 0.3s ease;
+}
+
+.recipe-card:hover .recipe-link {
+    transform: translateX(5px);
+}
+
+
+/* Keyboard navigation */
+
+.recipe-card:focus-visible {
+    outline: 3px solid var(--burgundy);
+    outline-offset: 4px;
+}
+
+.recipe-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--espresso);
+    opacity: 0.85;
+    margin: 4px 0 8px;
+}
+
+.recipe-author {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--olive);
+    margin: 6px 0;
+}
+
+/* =========================================
+   RECIPE DETAIL PAGE
+   ========================================= */
+
+.recipe-detail-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 45px 30px 80px;
+}
+
+
+/* Back button */
+
+.back-to-recipes {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    border: 1.5px solid var(--burgundy);
+    border-radius: 30px;
+
+    background-color: transparent;
+    color: var(--burgundy);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+
+    margin-bottom: 32px;
+}
+
+.back-to-recipes:hover {
+    background-color: var(--burgundy);
+    color: var(--white);
+
+    transform: translateX(-3px);
+}
+
+
+/* Recipe header */
+
+.recipe-detail-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.recipe-detail-header h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.2;
+
+    color: var(--burgundy);
+
+    margin: 12px 0 16px;
+}
+
+.recipe-detail-description {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+
+    color: var(--espresso);
+    opacity: 0.85;
+}
+
+.recipe-detail-author {
+    margin-top: 12px;
+
+    font-size: 0.95rem;
+    font-style: italic;
+
+    color: var(--olive);
+}
+
+
+/* Smaller recipe image */
+
+.recipe-detail-page .recipe-detail-image {
+    width: 100%;
+    max-width: 680px;
+
+    margin: 30px auto;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(70, 38, 28, 0.10);
+}
+
+.recipe-detail-page .recipe-detail-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: cover;
+}
+
+
+/* Recipe information */
+
+.recipe-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    margin: 40px 0;
+    padding: 26px 0;
+
+    border-top: 1px solid var(--beige);
+    border-bottom: 1px solid var(--beige);
+}
+
+.recipe-info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 8px 30px;
+}
+
+.recipe-info-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: var(--olive);
+}
+
+.recipe-info-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+
+    color: var(--burgundy);
+}
+
+
+/* Ingredients and instructions layout */
+
+.recipe-body {
+    display: grid;
+
+    grid-template-columns: 1fr 1.6fr;
+
+    gap: 55px;
+
+    align-items: start;
+}
+
+.recipe-body h2 {
+    font-size: 2rem;
+    color: var(--burgundy);
+
+    margin-bottom: 24px;
+}
+
+
+/* Ingredients */
+
+.ingredients-section {
+    background-color: var(--white);
+
+    border: 1px solid var(--beige);
+    border-radius: 20px;
+
+    padding: 30px;
+}
+
+.ingredients-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+.ingredients-list li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px dashed var(--beige);
+
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.ingredients-list li:last-child {
+    border-bottom: none;
+}
+
+.ingredients-list input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+
+    margin-top: 4px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--burgundy);
+
+    cursor: pointer;
+}
+
+.ingredients-list label {
+    cursor: pointer;
+}
+
+.ingredients-list input:checked + label {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+
+/* Instructions */
+
+.instructions-section {
+    padding: 20px 0;
+}
+
+.instructions-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    counter-reset: recipe-step;
+}
+
+.instructions-list li {
+    position: relative;
+
+    padding-left: 55px;
+    padding-bottom: 30px;
+
+    line-height: 1.8;
+
+    counter-increment: recipe-step;
+}
+
+.instructions-list li::before {
+    content: counter(recipe-step);
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: var(--burgundy);
+    color: var(--white);
+
+    border-radius: 50%;
+
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .recipe-detail-page {
+        padding: 25px 20px 60px;
+    }
+
+    .recipe-body {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .recipe-info {
+        gap: 15px;
+    }
+
+    .recipe-info-item {
+        padding: 8px 15px;
+    }
+
+    .ingredients-section {
+        padding: 22px;
+    }
+
+    .recipe-body h2 {
+        font-size: 1.7rem;
+    }
+}
+
+/* Instruction details */
+
+.instructions-list small {
+    display: inline-block;
+
+    margin-top: 8px;
+    margin-right: 10px;
+
+    padding: 5px 12px;
+
+    background-color: var(--beige);
+    color: var(--burgundy);
+
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.instruction-image {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 16px;
+
+    border-radius: 14px;
+}
+
+.ingredients-list strong {
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.ingredients-list label {
+    transition: opacity 0.25s ease;
+}

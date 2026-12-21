@@ -1,252 +1,233 @@
 {% extends "base.html" %}
 
-{% block title %}
-    Savory | {{ recipe.title }}
-{% endblock %}
+{% block title %}Savory | {{ recipe.title }}{% endblock %}
 
 {% block content %}
 
-<section class="recipe-detail">
+<section class="recipe-detail-page">
 
-    <a href="{{ url_for('recipes') }}" class="back-link">
+    <a href="{{ url_for('recipes') }}" class="back-to-recipes">
         ← Back to recipes
     </a>
 
-    <div class="recipe-header">
+    <div class="recipe-detail-header">
+
+        <span class="recipe-category">
+            {{ recipe.category.name if recipe.category else 'Uncategorized' }}
+        </span>
 
         <h1>{{ recipe.title }}</h1>
 
-        <p class="recipe-author">
-            Recipe by {{ recipe.author.username }}
-        </p>
-
         {% if recipe.description %}
 
-            <p class="recipe-description">
+            <p class="recipe-detail-description">
                 {{ recipe.description }}
             </p>
 
         {% endif %}
 
+        <p class="recipe-detail-author">
+            Recipe by {{ recipe.author.username }}
+        </p>
+
     </div>
 
 
-    <!-- RECIPE INFORMATION -->
+    {% if recipe.cover_image %}
+
+        <div class="recipe-detail-image">
+
+            <img
+                src="{{ url_for('static',
+                    filename=recipe.cover_image.image_path) }}"
+                alt="{{ recipe.cover_image.alt_text or recipe.title }}"
+            >
+
+        </div>
+
+    {% endif %}
+
 
     <div class="recipe-info">
 
-        <p>
-            <strong>Category:</strong>
-            {{ recipe.category.name if recipe.category else 'Uncategorized' }}
-        </p>
+        <div class="recipe-info-item">
+
+            <span class="recipe-info-label">
+                Prep time
+            </span>
+
+            <span class="recipe-info-value">
+                {{ recipe.prep_time if recipe.prep_time is not none else '—' }} min
+            </span>
+
+        </div>
+
+        <div class="recipe-info-item">
+
+            <span class="recipe-info-label">
+                Cook time
+            </span>
+
+            <span class="recipe-info-value">
+                {{ recipe.cook_time if recipe.cook_time is not none else '—' }} min
+            </span>
+
+        </div>
+
+        <div class="recipe-info-item">
+
+            <span class="recipe-info-label">
+                Difficulty
+            </span>
+
+            <span class="recipe-info-value">
+                {{ recipe.difficulty or '—' }}
+            </span>
+
+        </div>
+
+        <div class="recipe-info-item">
+
+            <span class="recipe-info-label">
+                Servings
+            </span>
+
+            <span class="recipe-info-value">
+                {{ recipe.servings or '—' }}
+            </span>
+
+        </div>
 
         {% if recipe.cuisine %}
 
-            <p>
-                <strong>Cuisine:</strong>
-                {{ recipe.cuisine.name }}
-            </p>
+            <div class="recipe-info-item">
 
-        {% endif %}
+                <span class="recipe-info-label">
+                    Cuisine
+                </span>
 
-        {% if recipe.prep_time is not none %}
+                <span class="recipe-info-value">
+                    {{ recipe.cuisine.name }}
+                </span>
 
-            <p>
-                <strong>Preparation time:</strong>
-                {{ recipe.prep_time }} minutes
-            </p>
-
-        {% endif %}
-
-        {% if recipe.cook_time is not none %}
-
-            <p>
-                <strong>Cooking time:</strong>
-                {{ recipe.cook_time }} minutes
-            </p>
-
-        {% endif %}
-
-        {% if recipe.rest_time is not none %}
-
-            <p>
-                <strong>Resting time:</strong>
-                {{ recipe.rest_time }} minutes
-            </p>
-
-        {% endif %}
-
-        {% if recipe.difficulty %}
-
-            <p>
-                <strong>Difficulty:</strong>
-                {{ recipe.difficulty }}
-            </p>
-
-        {% endif %}
-
-        {% if recipe.servings %}
-
-            <p>
-                <strong>Servings:</strong>
-                {{ recipe.servings }}
-            </p>
-
-        {% endif %}
-
-        {% if recipe.estimated_cost is not none %}
-
-            <p>
-                <strong>Estimated cost:</strong>
-                {{ recipe.estimated_cost }}
-                {{ recipe.currency or 'EUR' }}
-            </p>
+            </div>
 
         {% endif %}
 
     </div>
 
 
-    <!-- INGREDIENTS -->
+    <div class="recipe-body">
 
-    <div class="ingredients">
+        <section class="ingredients-section">
 
-        <h2>Ingredients</h2>
+            <h2>Ingredients</h2>
 
-        <ul>
+            <ul class="ingredients-list">
 
-            {% for item in recipe.ingredients %}
+                {% for item in recipe.ingredients %}
 
-                <li>
+                    <li>
 
-                    {% if item.quantity is not none %}
+                        <input
+                            type="checkbox"
+                            id="ingredient-{{ loop.index }}"
+                        >
 
-                        {{ ('%.3f' | format(item.quantity)).rstrip('0').rstrip('.') }}
+                        <label for="ingredient-{{ loop.index }}">
 
-                    {% endif %}
+                            {% if item.quantity is not none %}
 
-                    {% if item.unit %}
+                                <strong>
+                                    {{ ('%.3f' | format(item.quantity)).rstrip('0').rstrip('.') }}
+                                </strong>
 
-                        {{ item.unit.symbol }}
+                            {% endif %}
 
-                    {% endif %}
+                            {% if item.unit %}
+                                {{ item.unit.symbol }}
+                            {% endif %}
 
-                    {{ item.ingredient.name }}
+                            {{ item.ingredient.name }}
 
-                    {% if item.preparation_note %}
+                            {% if item.preparation_note %}
+                                ({{ item.preparation_note }})
+                            {% endif %}
 
-                        <span class="preparation-note">
-                            ({{ item.preparation_note }})
-                        </span>
+                            {% if item.is_optional %}
+                                <em>(optional)</em>
+                            {% endif %}
 
-                    {% endif %}
+                        </label>
 
-                    {% if item.is_optional %}
+                    </li>
 
-                        <span class="optional">
-                            (optional)
-                        </span>
+                {% else %}
 
-                    {% endif %}
+                    <li>No ingredients available yet.</li>
 
-                </li>
+                {% endfor %}
 
-            {% else %}
+            </ul>
 
-                <li>Ingredients coming soon.</li>
+        </section>
 
-            {% endfor %}
 
-        </ul>
+        <section class="instructions-section">
+
+            <h2>Instructions</h2>
+
+            <ol class="instructions-list">
+
+                {% for step in recipe.instructions %}
+
+                    <li>
+
+                        <p>{{ step.description }}</p>
+
+                        {% if step.duration_minutes %}
+
+                            <small>
+                                {{ step.duration_minutes }} min
+                            </small>
+
+                        {% endif %}
+
+                        {% if step.temperature_celsius %}
+
+                            <small>
+                                {{ step.temperature_celsius }} °C
+                            </small>
+
+                        {% endif %}
+
+                        {% if step.image_path %}
+
+                            <img
+                                class="instruction-image"
+                                src="{{ url_for('static',
+                                    filename=step.image_path) }}"
+                                alt="Step {{ loop.index }}"
+                                loading="lazy"
+                            >
+
+                        {% endif %}
+
+                    </li>
+
+                {% endfor %}
+
+            </ol>
+
+            {% if not recipe.instructions %}
+
+                <p>No instructions available yet.</p>
+
+            {% endif %}
+
+        </section>
 
     </div>
-
-
-    <!-- INSTRUCTIONS -->
-
-    <div class="instructions">
-
-        <h2>Instructions</h2>
-
-        <ol>
-
-            {% for step in recipe.instructions %}
-
-                <li>
-
-                    <p>{{ step.description }}</p>
-
-                    {% if step.duration_minutes is not none %}
-
-                        <small>
-                            Duration: {{ step.duration_minutes }} min
-                        </small>
-
-                    {% endif %}
-
-                    {% if step.temperature_celsius is not none %}
-
-                        <small>
-                            Temperature: {{ step.temperature_celsius }} °C
-                        </small>
-
-                    {% endif %}
-
-                </li>
-
-            {% else %}
-
-                <li>Instructions coming soon.</li>
-
-            {% endfor %}
-
-        </ol>
-
-    </div>
-
-
-    <!-- RECIPE STORY -->
-
-    {% if recipe.story %}
-
-        <div class="recipe-story">
-
-            <h2>Behind the recipe</h2>
-
-            <p>{{ recipe.story }}</p>
-
-        </div>
-
-    {% endif %}
-
-
-    <!-- RECIPE ORIGIN -->
-
-    {% if recipe.origin %}
-
-        <div class="recipe-origin">
-
-            <h2>Recipe origin</h2>
-
-            <p>{{ recipe.origin }}</p>
-
-        </div>
-
-    {% endif %}
-
-
-    <!-- RECIPE DATE -->
-
-    {% if recipe.published_at %}
-
-        <p class="recipe-date">
-
-            Published on
-            {{ recipe.published_at.strftime('%d.%m.%Y.') }}
-
-        </p>
-
-    {% endif %}
 
 </section>
 

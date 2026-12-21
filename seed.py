@@ -1,6 +1,7 @@
 from app import app
 from seed_data import recipes_data
 from extensions import db
+from models import RecipeImage, Recipe, User
 
 from models import (
     User,
@@ -289,7 +290,33 @@ recipe_ingredients = {
         ("Olive oil", 2, "tbsp")
     ]
 }
+recipe_images = {
 
+    "Italian Margherita Pizza": {
+        "path": "images/recipes/margherita-pizza.png",
+        "alt": "Italian Margherita pizza with mozzarella and basil"
+    },
+
+    "Strawberry Pancakes": {
+        "path": "images/recipes/strawberry-pancakes.png",
+        "alt": "Fluffy pancakes with fresh strawberries"
+    },
+
+    "Creamy Chicken Pasta": {
+        "path": "images/recipes/creamy-chicken-pasta.webp",
+        "alt": "Creamy pasta with grilled chicken and parmesan"
+    },
+
+    "Chocolate Lava Cake": {
+        "path": "images/recipes/chocolate-lava-cake.png",
+        "alt": "Chocolate lava cake with melted chocolate"
+    },
+
+    "Mediterranean Chicken Salad": {
+        "path": "images/recipes/chicken-salad.webp",
+        "alt": "Fresh chicken salad with vegetables and feta cheese"
+    }
+}
 
 def seed_recipes():
 
@@ -401,6 +428,7 @@ def seed_database():
             seed_units()
             seed_ingredients()
             seed_recipes()
+            seed_recipe_images()
 
             db.session.commit()
 
@@ -414,6 +442,46 @@ def seed_database():
             print(error)
 
             raise
+
+def seed_recipe_images():
+
+    author = User.query.filter_by(
+        username="savory_kitchen"
+    ).one()
+
+    for title, image_data in recipe_images.items():
+
+        recipe = Recipe.query.filter_by(
+            title=title,
+            author_id=author.id
+        ).first()
+
+        if recipe is None:
+            print(f"Recipe not found: {title}")
+            continue
+
+        existing_image = RecipeImage.query.filter_by(
+            recipe_id=recipe.id,
+            image_path=image_data["path"]
+        ).first()
+
+        if existing_image is None:
+
+            image = RecipeImage(
+                recipe_id=recipe.id,
+                image_path=image_data["path"],
+                alt_text=image_data["alt"],
+                is_cover=True,
+                position=1
+            )
+
+            db.session.add(image)
+
+            print(f"Image added: {title}")
+
+    db.session.commit()
+
+    print("Recipe images ready.")
 
 
 if __name__ == "__main__":

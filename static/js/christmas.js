@@ -24,6 +24,10 @@ const christmasColors = [
     "#e879a9"   // Pink
 ];
 
+const heroTitle = document.getElementById("hero-title");
+
+const heroDescription = document.getElementById("hero-description");
+
 
 /* Random number generator */
 
@@ -290,14 +294,36 @@ function setChristmasMode(enabled) {
         if (enabled) {
 
             heroImage.src = heroImage.dataset.christmas;
-
             heroImage.alt = "Christmas chocolate lava cake";
 
         } else {
 
             heroImage.src = heroImage.dataset.original;
-
             heroImage.alt = "Strawberry pancakes";
+
+        }
+    }
+
+
+    // Change homepage title and description
+
+    if (heroTitle && heroDescription) {
+
+        if (enabled) {
+
+            heroTitle.textContent =
+                "Where Christmas tastes like home.";
+
+            heroDescription.textContent =
+                "Discover festive recipes, bake something special and fill your kitchen with the warmth of Christmas.";
+
+        } else {
+
+            heroTitle.textContent =
+                "Good food. Good mood.";
+
+            heroDescription.textContent =
+                "Discover delicious recipes, plan your meals and create your personal cookbook.";
 
         }
     }
@@ -320,10 +346,7 @@ function setChristmasMode(enabled) {
 
     // Save user's preference
 
-    localStorage.setItem(
-        "christmasMode",
-        enabled
-    );
+    localStorage.setItem("christmasMode", enabled);
 }
 
 

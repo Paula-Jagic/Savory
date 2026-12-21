@@ -12,12 +12,11 @@
             From our kitchen to yours
         </span>
 
-        <h1>
-            Good food.<br>
-            <em>Good mood.</em>
+        <h1 id="hero-title">
+            Good food. Good mood.
         </h1>
 
-        <p>
+        <p id="hero-description">
             Discover delicious recipes, plan your meals
             and create your personal cookbook.
         </p>
@@ -31,8 +30,11 @@
     <div class="hero-image">
 
         <img
+            id="hero-image"
             src="{{ url_for('static', filename='images/hero.png') }}"
-            alt="Homemade pancakes with fresh strawberries"
+            data-original="{{ url_for('static', filename='images/hero.png') }}"
+            data-christmas="{{ url_for('static', filename='images/christmas-hero.png') }}"
+            alt="Strawberry pancakes"
         >
 
     </div>
@@ -48,40 +50,59 @@
 
         {% for recipe in recipes %}
 
-        <article class="recipe-card">
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}"
+               class="recipe-card">
 
-            <span>
-                {{ recipe.category.name if recipe.category else 'Uncategorized' }}
-            </span>
+                {% if recipe.cover_image %}
 
-            <h3>{{ recipe.title }}</h3>
+                    <div class="recipe-card-image">
 
-            <p>
-                {{ recipe.prep_time if recipe.prep_time is not none else '—' }} min
-                |
-                {{ recipe.difficulty or 'Not specified' }}
-            </p>
+                        <img
+                            src="{{ url_for('static',
+                                filename=recipe.cover_image.image_path) }}"
+                            alt="{{ recipe.cover_image.alt_text or recipe.title }}"
+                            loading="lazy"
+                        >
 
-            <p>
-                Servings: {{ recipe.servings or '—' }}
-            </p>
+                    </div>
 
-            {% if recipe.prep_time is not none
-                  and recipe.prep_time <= 20
-                  and recipe.difficulty == "Easy" %}
+                {% endif %}
 
-                <span class="quick-recipe">
-                    Quick & Easy
-                </span>
+                <div class="recipe-card-content">
 
-            {% endif %}
+                    <span class="recipe-category">
+                        {{ recipe.category.name if recipe.category else 'Uncategorized' }}
+                    </span>
 
-            <a href="{{ url_for('recipe_detail',
-                                recipe_id=recipe.id) }}">
-                View recipe →
+                    <h3>{{ recipe.title }}</h3>
+
+                    <p class="recipe-meta">
+                        {{ recipe.prep_time if recipe.prep_time is not none else '—' }} min
+                        &nbsp; | &nbsp;
+                        {{ recipe.difficulty or 'Not specified' }}
+                    </p>
+
+                    <p class="recipe-meta">
+                        Servings: {{ recipe.servings or '—' }}
+                    </p>
+
+                    {% if recipe.prep_time is not none
+                          and recipe.prep_time <= 20
+                          and recipe.difficulty == "Easy" %}
+
+                        <span class="quick-recipe">
+                            Quick & Easy
+                        </span>
+
+                    {% endif %}
+
+                    <span class="recipe-link">
+                        View recipe →
+                    </span>
+
+                </div>
+
             </a>
-
-        </article>
 
         {% else %}
 

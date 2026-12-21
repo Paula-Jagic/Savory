@@ -8,77 +8,93 @@
 
     <h1>Discover recipes</h1>
 
-    <p>
-        Discover all {{ recipes | length }} recipes.
-    </p>
+    
 
     <div class="recipe-grid">
 
         {% for recipe in recipes %}
 
-        <article class="recipe-card">
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}"
+               class="recipe-card">
 
-            <span>
-                {{ recipe.category.name if recipe.category else 'Uncategorized' }}
-            </span>
+                {% if recipe.cover_image %}
 
-            <h2>{{ recipe.title }}</h2>
+                    <div class="recipe-card-image">
 
-            {% if recipe.description %}
+                        <img
+                            src="{{ url_for('static',
+                                filename=recipe.cover_image.image_path) }}"
+                            alt="{{ recipe.cover_image.alt_text or recipe.title }}"
+                            loading="lazy"
+                        >
 
-                <p>{{ recipe.description }}</p>
+                    </div>
 
-            {% endif %}
-
-            <p>
-                <strong>Preparation time:</strong>
-
-                {% if recipe.prep_time is not none %}
-                    {{ recipe.prep_time }} min
-                {% else %}
-                    Not specified
                 {% endif %}
-            </p>
 
-            <p>
-                <strong>Difficulty:</strong>
-                {{ recipe.difficulty or 'Not specified' }}
-            </p>
+                <div class="recipe-card-content">
 
-            <p>
-                <strong>Servings:</strong>
-                {{ recipe.servings or 'Not specified' }}
-            </p>
+                    <span class="recipe-category">
+                        {{ recipe.category.name if recipe.category else 'Uncategorized' }}
+                    </span>
 
-            {% if recipe.cuisine %}
+                    <h3>{{ recipe.title }}</h3>
 
-                <p>
-                    <strong>Cuisine:</strong>
-                    {{ recipe.cuisine.name }}
-                </p>
+                    {% if recipe.description %}
 
-            {% endif %}
+                        <p class="recipe-description">
+                            {{ recipe.description }}
+                        </p>
 
-            <p>
-                Recipe by {{ recipe.author.username }}
-            </p>
+                    {% endif %}
 
-            {% if recipe.prep_time is not none
-                  and recipe.prep_time <= 20
-                  and recipe.difficulty == "Easy" %}
+                    <p class="recipe-meta">
 
-                <span class="quick-recipe">
-                    Quick & Easy
-                </span>
+                        {% if recipe.prep_time is not none %}
+                            {{ recipe.prep_time }} min
+                        {% else %}
+                            Not specified
+                        {% endif %}
 
-            {% endif %}
+                        &nbsp; | &nbsp;
 
-            <a href="{{ url_for('recipe_detail',
-                                recipe_id=recipe.id) }}">
-                View recipe →
+                        {{ recipe.difficulty or 'Not specified' }}
+
+                    </p>
+
+                    <p class="recipe-meta">
+                        Servings: {{ recipe.servings or 'Not specified' }}
+                    </p>
+
+                    {% if recipe.cuisine %}
+
+                        <p class="recipe-meta">
+                            Cuisine: {{ recipe.cuisine.name }}
+                        </p>
+
+                    {% endif %}
+
+                    <p class="recipe-author">
+                        Recipe by {{ recipe.author.username }}
+                    </p>
+
+                    {% if recipe.prep_time is not none
+                          and recipe.prep_time <= 20
+                          and recipe.difficulty == "Easy" %}
+
+                        <span class="quick-recipe">
+                            Quick & Easy
+                        </span>
+
+                    {% endif %}
+
+                    <span class="recipe-link">
+                        View recipe →
+                    </span>
+
+                </div>
+
             </a>
-
-        </article>
 
         {% else %}
 
