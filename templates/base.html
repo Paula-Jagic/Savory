@@ -12,7 +12,14 @@
           href="{{ url_for('static', filename='css/style.css') }}">
 
     <link rel="stylesheet"
+      id="christmas-theme"
       href="{{ url_for('static', filename='css/christmas.css') }}">
+
+<script>
+    if (localStorage.getItem("christmasMode") === "false") {
+        document.getElementById("christmas-theme").disabled = true;
+    }
+</script>
 </head>
 
 <body>
@@ -53,7 +60,22 @@
     </a>
 
 </div>
+<div class="theme-switch-container">
 
+    <span class="theme-icon" aria-hidden="true">❄</span>
+
+    <label class="theme-switch">
+
+        <input type="checkbox"
+               id="christmas-toggle"
+               aria-label="Christmas mode"
+               checked>
+
+        <span class="theme-slider"></span>
+
+    </label>
+
+</div>
         </nav>
     </header>
 

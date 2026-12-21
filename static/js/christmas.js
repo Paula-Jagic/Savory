@@ -8,7 +8,13 @@ const lightsContainer =
 const snowContainer =
     document.querySelector(".snow-container");
 
+const christmasToggle =
+    document.getElementById("christmas-toggle");
 
+const christmasTheme =
+    document.getElementById("christmas-theme");
+
+const heroImage = document.getElementById("hero-image");
 const christmasColors = [
     "#e63946",  // Christmas red
     "#ffca3a",  // Warm yellow
@@ -159,7 +165,7 @@ function createChristmasLights() {
 }
 
 
-createChristmasLights();
+
 
 
 /* =========================================
@@ -171,7 +177,9 @@ function createSnowflakes() {
     snowContainer.replaceChildren();
 
     const numberOfSnowflakes =
-        window.innerWidth < 768 ? 45 : 110;
+        window.innerWidth < 768 ? 65 : 150;
+
+    const snowflakeSymbols = ["❄", "❅", "❆"];
 
 
     for (let i = 0; i < numberOfSnowflakes; i++) {
@@ -181,9 +189,28 @@ function createSnowflakes() {
         snowflake.classList.add("snowflake");
 
 
-        const size = randomNumber(2, 6);
+        const isCrystal = Math.random() < 0.2;
 
-        const duration = randomNumber(7, 18);
+
+        if (isCrystal) {
+
+            snowflake.classList.add("crystal");
+
+            const randomIndex = Math.floor(
+                Math.random() * snowflakeSymbols.length
+            );
+
+            snowflake.textContent =
+                snowflakeSymbols[randomIndex];
+        }
+
+
+        const size = isCrystal
+            ? randomNumber(10, 19)
+            : randomNumber(2, 6);
+
+
+        const duration = randomNumber(8, 22);
 
 
         snowflake.style.left =
@@ -197,7 +224,7 @@ function createSnowflakes() {
 
         snowflake.style.setProperty(
             "--opacity",
-            randomNumber(0.35, 0.95)
+            randomNumber(0.55, 1)
         );
 
         snowflake.style.setProperty(
@@ -212,7 +239,7 @@ function createSnowflakes() {
 
         snowflake.style.setProperty(
             "--drift",
-            `${randomNumber(-60, 60)}px`
+            `${randomNumber(-80, 80)}px`
         );
 
 
@@ -221,10 +248,8 @@ function createSnowflakes() {
 }
 
 
-createSnowflakes();
 
 
-/* Adjust decorations when resizing the window */
 
 let resizeTimer;
 
@@ -234,9 +259,86 @@ window.addEventListener("resize", function () {
 
     resizeTimer = setTimeout(function () {
 
+        if (christmasToggle.checked) {
+
+            createChristmasLights();
+            createSnowflakes();
+        }
+
+    }, 250);
+
+});
+
+/* =========================================
+   CHRISTMAS THEME SWITCH
+   ========================================= */
+
+function setChristmasMode(enabled) {
+
+    christmasTheme.disabled = !enabled;
+
+    lightsContainer.hidden = !enabled;
+    snowContainer.hidden = !enabled;
+
+    christmasToggle.checked = enabled;
+
+
+    // Change homepage image
+
+    if (heroImage) {
+
+        if (enabled) {
+
+            heroImage.src = heroImage.dataset.christmas;
+
+            heroImage.alt = "Christmas chocolate lava cake";
+
+        } else {
+
+            heroImage.src = heroImage.dataset.original;
+
+            heroImage.alt = "Strawberry pancakes";
+
+        }
+    }
+
+
+    // Manage Christmas decorations
+
+    if (enabled) {
+
         createChristmasLights();
         createSnowflakes();
 
-    }, 250);
+    } else {
+
+        lightsContainer.replaceChildren();
+        snowContainer.replaceChildren();
+
+    }
+
+
+    // Save user's preference
+
+    localStorage.setItem(
+        "christmasMode",
+        enabled
+    );
+}
+
+
+/* Load saved preference */
+
+const savedChristmasMode =
+    localStorage.getItem("christmasMode");
+
+setChristmasMode(savedChristmasMode !== "false");
+
+
+/* Listen for switch changes */
+
+christmasToggle.addEventListener("change", function () {
+
+    setChristmasMode(christmasToggle.checked);
 
 });
