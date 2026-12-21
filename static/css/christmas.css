@@ -1,0 +1,229 @@
+/* =========================================
+   SAVORY CHRISTMAS EDITION
+   ========================================= */
+
+
+/* CHRISTMAS LIGHTS */
+
+.christmas-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 85px;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 1000;
+}
+
+
+/* Wire */
+
+.christmas-wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 85px;
+}
+
+
+/* Individual light */
+
+.christmas-light {
+    position: absolute;
+
+    width: 12px;
+    height: 23px;
+
+    border-radius: 45% 45% 50% 50%;
+
+    background-color: var(--light-color);
+
+    transform: translateX(-50%) rotate(var(--rotation));
+    transform-origin: top center;
+
+    animation: christmas-glow var(--duration)
+               ease-in-out infinite alternate;
+
+    animation-delay: var(--delay);
+}
+
+
+/* Dark green socket */
+
+.christmas-light::before {
+    content: "";
+
+    position: absolute;
+    top: -7px;
+    left: 1px;
+
+    width: 10px;
+    height: 9px;
+
+    background-color: #354638;
+
+    border-radius: 3px 3px 2px 2px;
+
+    box-shadow: inset 2px 0 2px #526856;
+}
+
+
+/* Small reflection on the glass */
+
+.christmas-light::after {
+    content: "";
+
+    position: absolute;
+    top: 4px;
+    left: 2px;
+
+    width: 3px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* Light animation */
+
+@keyframes christmas-glow {
+
+    0% {
+        opacity: 0.75;
+
+        box-shadow:
+            0 0 4px var(--light-color),
+            0 0 8px var(--light-color);
+    }
+
+    100% {
+        opacity: 1;
+
+        box-shadow:
+            0 0 6px var(--light-color),
+            0 0 14px var(--light-color),
+            0 0 24px var(--light-color);
+    }
+}
+
+
+/* =========================================
+   SNOWFALL
+   ========================================= */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 999;
+}
+
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+
+    background-color: #ffffff;
+
+    opacity: var(--opacity);
+
+    box-shadow:
+        0 0 4px rgba(255, 255, 255, 0.8),
+        0 0 2px rgba(99, 72, 64, 0.25);
+
+    animation: snowfall var(--fall-duration)
+               linear infinite;
+
+    animation-delay: var(--fall-delay);
+}
+
+
+@keyframes snowfall {
+
+    0% {
+        transform: translate3d(0, -20px, 0);
+    }
+
+    25% {
+        transform: translate3d(
+            var(--drift),
+            25vh,
+            0
+        );
+    }
+
+    50% {
+        transform: translate3d(0, 50vh, 0);
+    }
+
+    75% {
+        transform: translate3d(
+            calc(var(--drift) * -1),
+            75vh,
+            0
+        );
+    }
+
+    100% {
+        transform: translate3d(
+            0,
+            calc(100vh + 40px),
+            0
+        );
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 768px) {
+
+    .christmas-light {
+        width: 9px;
+        height: 17px;
+    }
+
+    .christmas-light::before {
+        width: 7px;
+        height: 7px;
+        top: -5px;
+    }
+
+    .christmas-light::after {
+        width: 2px;
+        height: 6px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .snow-container {
+        display: none;
+    }
+
+    .christmas-light {
+        animation: none;
+
+        box-shadow: 0 0 8px var(--light-color);
+    }
+}
